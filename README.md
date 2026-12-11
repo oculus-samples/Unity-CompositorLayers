@@ -4,7 +4,7 @@ The Compositor Layers demo for Unity was built to demonstrate how developers can
 
 Compositor layers allow developers to render crisper, higher-clarity textures. These provide a superior experience for reading text or watching HD video. Compositor layers also render at the framerate of the compositor -- which can be faster, and is never lower, than the frame rate of your application. See [Meta Quest documentation](https://developers.meta.com/horizon/documentation/unity/os-compositor-layers/) for details about how compositor layers work.
 
-This codebase is available both as a reference and as a template for Unity apps. 
+This codebase is available both as a reference and as a template for Unity apps.
 
 The majority of the Compositor Layers project is licensed under [MIT License](LICENSE), however files from [Text Mesh Pro](http://www.unity3d.com/legal/licenses/Unity_Companion_License) are licensed under their respective licensing terms.
 
@@ -56,8 +56,34 @@ Compositor layers can only render a given texture in a predefined set of meshes,
 
 Apps interested in providing a high-quality reading or HD-video-watching experience at any distance, or on moving surfaces, should understand the filtering options available to them. Filtering can remove shimmering effects, and improve readability, in scenarios where the rendered texture is extremely stretched or squashed to fit the shape of its compositor layer.
 
-## AI coding agents
+## Meta VR AI tooling
 
-This repo is wired up for AI coding agents — `AGENTS.md`, `.vscode/extensions.json`, `.mcp.json`, `.cursor/rules/`, and a few client-specific dotfiles surface the **Meta Horizon** VS Code/Cursor extension, the `hzdb` MCP server, and the Meta Quest skill set automatically.
+This repo is wired up for Meta VR AI tooling — `AGENTS.md`, `.vscode/extensions.json`, `.mcp.json`, `.cursor/rules/`, and a few client-specific dotfiles surface the **Meta VR extension** for VS Code/Cursor, the `metavr` MCP server, and the Meta VR skill set automatically.
 
 Full toolchain, including Unity skills and per-client install instructions: [github.com/meta-quest/agentic-tools](https://github.com/meta-quest/agentic-tools).
+
+With Node.js installed, run the current CLI and configure your AI agent:
+
+```sh
+npx -y metavr@latest init
+```
+
+Or install the native Meta VR CLI from the public installer:
+
+macOS / Linux:
+
+```sh
+curl -fsSL https://developers.meta.com/vr/install-cli/ | sh
+```
+
+Windows PowerShell:
+
+```powershell
+iwr -useb https://developers.meta.com/vr/install-cli/windows/ | iex
+```
+
+After a native install, run `metavr init` to configure your AI agent.
+
+The native CLI runs without Node.js. The checked-in project MCP configurations `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `opencode.jsonc` still launch `npx -y metavr@latest`, so those entries require Node.js. `metavr init` sets up global agent configuration; it does not rewrite these project files.
+
+For a local native override, keep the existing `metavr` entry and other client-specific fields (such as `type`, `enabled`, and `env`, if present). In `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, set `command` to `"metavr"` and `args` to `["mcp", "server"]`. In `opencode.jsonc`, set the entry's `command` array to `["metavr", "mcp", "server"]`. Use the executable on `PATH`, not an absolute host path. Keep the override local; the repository defaults remain `npx -y metavr@latest`.
